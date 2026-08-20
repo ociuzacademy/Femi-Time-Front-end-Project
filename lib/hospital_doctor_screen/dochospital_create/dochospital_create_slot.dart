@@ -112,7 +112,7 @@ String convertTo24HourNoSuffix(String time) {
 
   Future<void> postAvailability(bool available) async {
     final url = Uri.parse(
-      "https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital-doctor/$doctorId/availability/",
+      "https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital-doctor/$doctorId/availability/",
     );
     final response = await http.post(
       url,
@@ -135,7 +135,7 @@ String convertTo24HourNoSuffix(String time) {
 
   Future<void> getDoctorDetails() async {
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/view_hospital_doctor/$doctorId/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/view_hospital_doctor/$doctorId/',
     );
     final response = await http.get(url);
     if (response.statusCode == 200) {
@@ -267,7 +267,7 @@ String convertTo24HourNoSuffix(String time) {
                                             .toString()
                                             .startsWith('http')
                                         ? doctorDetails!['image']
-                                        : 'https://wtvmgp3s-8005.inc1.devtunnels.ms${doctorDetails!['image']}',
+                                        : 'https://8w873g22-8005.inc1.devtunnels.ms${doctorDetails!['image']}',
                                   ),
                                   radius: 20,
                                 )

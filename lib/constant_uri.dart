@@ -1,4 +1,4 @@
-const String baseUrl = "https://wtvmgp3s-8005.inc1.devtunnels.ms/";
+const String baseUrl = "https://8w873g22-8005.inc1.devtunnels.ms/";
 
 class Urlsss {
   static const String registerUrl = "${baseUrl}userapp/register/";

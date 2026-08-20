@@ -19,7 +19,7 @@ Future<HospitalDoctorSlotModel> createHosDoctorSlot({
       "end_time": endTime,
       "timeslots": timeslots,
     };
-    final url = 'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital_doctor_timeslots/';
+    final url = 'https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital_doctor_timeslots/';
     print("Create Slot URL: $url");
     final res = await http.post(
       Uri.parse(url),

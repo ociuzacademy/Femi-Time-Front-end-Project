@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 Future<List<NearbyHosDoctor>> listofNearestHosDoc({required int userId}) async {
   try {
     final url =
-        'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/view_nearby_hospital_doctors/$userId/';
+        'https://8w873g22-8005.inc1.devtunnels.ms/userapp/view_nearby_hospital_doctors/$userId/';
     final response = await http.get(
       Uri.parse(url),
       headers: <String, String>{'Content-Type': 'application/json'},

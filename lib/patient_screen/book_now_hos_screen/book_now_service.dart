@@ -7,7 +7,7 @@ Future<List<HospitalDoctorSlotResponse>> bookHosService({
   required int doctorId,
 }) async {
   final url =
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital/doctor/$doctorId/timeslots/';
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital/doctor/$doctorId/timeslots/';
   try {
     final response = await http.get(
       Uri.parse(url),

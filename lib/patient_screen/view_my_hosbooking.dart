@@ -35,7 +35,7 @@ class _HosDoctorAppointmentsPagesState
 
   Future<void> checkFeedback(int bookingId, int index) async {
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/booking/$bookingId/feedback/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/booking/$bookingId/feedback/',
     );
 
     try {
@@ -66,7 +66,7 @@ class _HosDoctorAppointmentsPagesState
   });
 
   final url = Uri.parse(
-    'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/user/${widget.userId}/hospital/bookings/',
+    'https://8w873g22-8005.inc1.devtunnels.ms/userapp/user/${widget.userId}/hospital/bookings/',
   );
 
   try {
@@ -104,7 +104,7 @@ class _HosDoctorAppointmentsPagesState
     final bookingId = bookings[index]['id'];
 
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/user/cancel-booking/$bookingId/$userId/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/user/cancel-booking/$bookingId/$userId/',
     );
 
     try {

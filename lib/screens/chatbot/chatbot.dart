@@ -30,7 +30,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
     _scrollToBottom();
 
     final url = Uri.parse(
-      "https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/chatbot/",
+      "https://8w873g22-8005.inc1.devtunnels.ms/userapp/chatbot/",
     );
 
     try {

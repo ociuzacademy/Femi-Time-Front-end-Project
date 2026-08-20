@@ -14,7 +14,7 @@ class _BookListPageState extends State<BookListPage> {
   Future<List<Book>> fetchBooks() async {
     final response = await http.get(
       Uri.parse(
-        'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/user_view_book/',
+        'https://8w873g22-8005.inc1.devtunnels.ms/userapp/user_view_book/',
       ),
     );
 
@@ -89,7 +89,7 @@ class _BookListPageState extends State<BookListPage> {
                           decoration: BoxDecoration(
                             image: DecorationImage(
                               image: NetworkImage(
-                                'https://wtvmgp3s-8005.inc1.devtunnels.ms${book.coverImage}',
+                                'https://8w873g22-8005.inc1.devtunnels.ms${book.coverImage}',
                               ),
                               fit: BoxFit.cover,
                             ),

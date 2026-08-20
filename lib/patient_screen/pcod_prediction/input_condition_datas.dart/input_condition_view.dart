@@ -4,7 +4,8 @@ import 'package:femitime_project/patient_screen/home_screen.dart';
 import 'package:femitime_project/patient_screen/list_nearbyhos_doc/list_nearbyhos_doc_view.dart';
 import 'package:femitime_project/patient_screen/pcod_prediction/input_condition_datas.dart/input_condition_service.dart';
 import 'package:femitime_project/patient_screen/remedies/remedy_splashscreen.dart';
-import 'package:file_picker/file_picker.dart';
+//import 'package:file_picker/file_picker.dart';
+import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -50,7 +51,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
   final List<String> _frequencyOptions = ['Never', 'Rarely', 'Often', 'Daily'];
   final List<String> _regularityOptions = ['Regular', 'Irregular'];
   final List<String> _severityOptions = ['None', 'Mild', 'Moderate', 'Severe'];
-
+  final DocumentScanner _scanner= DocumentScanner(options: DocumentScannerOptions());
   int? userId;
   @override
   void initState() {
@@ -60,19 +61,73 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
 
   File? selectedPdf;
   String? pdfFileName;
+ 
+  Future<void> scanBloodReport() async {
+  try {
+    final result = await _scanner.scanDocument();
 
-  Future<void> pickPdf() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['pdf'],
-    );
-    if (result != null) {
-      setState(() {
-        selectedPdf = File(result.files.single.path!);
-        pdfFileName = result.files.single.name;
-      });
+    if (result == null) {
+      debugPrint("User cancelled scanning");
+      return;
     }
+
+    debugPrint("PDF : ${result.pdf}");
+    debugPrint("Images : ${result.images}");
+
+    // ===== PDF Returned =====
+    if (result.pdf != null) {
+      final pdf = result.pdf!;
+
+      debugPrint("PDF URI : ${pdf.uri}");
+
+      setState(() {
+        selectedPdf = File(Uri.parse(pdf.uri).toFilePath());
+        pdfFileName = selectedPdf!.path.split('/').last;
+      });
+
+      debugPrint("Selected PDF : ${selectedPdf!.path}");
+    }
+
+    // ===== Only Images Returned =====
+    else if (result.images?.isNotEmpty == true) {
+      debugPrint("Scanner returned only images.");
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "Scanner returned images instead of PDF.",
+          ),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "No document was scanned.",
+          ),
+        ),
+      );
+    }
+  } catch (e) {
+    debugPrint(e.toString());
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(e.toString())),
+    );
   }
+}
+
+  // Future<void> pickPdf() async {
+  //   final result = await FilePicker.platform.pickFiles(
+  //     type: FileType.custom,
+  //     allowedExtensions: ['pdf'],
+  //   );
+  //   if (result != null) {
+  //     setState(() {
+  //       selectedPdf = File(result.files.single.path!);
+  //       pdfFileName = result.files.single.name;
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +282,7 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
               _buildSectionHeader("Upload Bloodtest Report (PDF)"),
 
               InkWell(
-                onTap: pickPdf,
+                onTap: scanBloodReport,
                 child: Container(
                   padding: EdgeInsets.all(14),
                   decoration: BoxDecoration(

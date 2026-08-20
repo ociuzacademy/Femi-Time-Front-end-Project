@@ -117,7 +117,7 @@ class _HospitalBookAppointmentScreenState
 
   Future<void> postAvailability(bool available) async {
     final url = Uri.parse(
-      "https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital-doctor/$clinicDoctorId/availability/",
+      "https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital-doctor/$clinicDoctorId/availability/",
     );
   //  print(url);
     final response = await http.post(
@@ -141,7 +141,7 @@ class _HospitalBookAppointmentScreenState
 
   Future<void> getDoctorDetails() async {
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/view_hospital_doctor/$clinicDoctorId/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/view_hospital_doctor/$clinicDoctorId/',
     );
     print(url);
     final response = await http.get(url);
@@ -274,7 +274,7 @@ class _HospitalBookAppointmentScreenState
                                             .toString()
                                             .startsWith('http')
                                         ? doctorDetails!['image']
-                                        : 'https://wtvmgp3s-8005.inc1.devtunnels.ms${doctorDetails!['image']}',
+                                        : 'https://8w873g22-8005.inc1.devtunnels.ms${doctorDetails!['image']}',
                                   ),
                                   radius: 20,
                                 )

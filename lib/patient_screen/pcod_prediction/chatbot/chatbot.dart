@@ -180,7 +180,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<Map<String, dynamic>> _fetchPredictionResult() async {
     final url =
-        'https://wtvmgp3s-8002.inc1.devtunnels.ms/userapp/get_prediction_result/$userId/';
+        'https://8w873g22-8002.inc1.devtunnels.ms/userapp/get_prediction_result/$userId/';
     final response = await http.get(Uri.parse(url));
     if (response.statusCode == 200) {
       return jsonDecode(response.body);

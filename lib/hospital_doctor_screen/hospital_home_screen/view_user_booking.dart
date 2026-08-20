@@ -38,7 +38,7 @@ class _HosDoctorAppointmentsPageState
     });
 
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/bookings/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/bookings/',
     );
 
     try {
@@ -66,7 +66,7 @@ class _HosDoctorAppointmentsPageState
   /// ---------------- CANCEL BOOKING ----------------
   Future<void> cancelBooking(int bookingId) async {
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/doctor/cancel-booking/$bookingId/${widget.doctorId}/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/doctor/cancel-booking/$bookingId/${widget.doctorId}/',
     );
 
     try {
@@ -96,7 +96,7 @@ class _HosDoctorAppointmentsPageState
   /// ---------------- COMPLETE BOOKING ----------------
   Future<void> completeBooking(int bookingId) async {
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/doctor/complete-booking/$bookingId/${widget.doctorId}/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/doctor/complete-booking/$bookingId/${widget.doctorId}/',
     );
 
     try {

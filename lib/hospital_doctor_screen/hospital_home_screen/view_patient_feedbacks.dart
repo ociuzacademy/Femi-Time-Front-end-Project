@@ -30,7 +30,7 @@ class _HospitalDoctorFeedbackPageState extends State<HospitalDoctorFeedbackPage>
       errorText = null;
     });
     final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/feedback/',
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/feedback/',
     );
     try {
       final response = await http.get(url);

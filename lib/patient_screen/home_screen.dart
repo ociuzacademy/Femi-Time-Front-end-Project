@@ -116,7 +116,7 @@ int get notificationCount => _doctorCancelledBookings.length;
 
 Future<void> fetchDoctorCancelledBookings() async {
   final url = Uri.parse(
-      'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/user/doctor-cancelled-bookings/$userId/');
+      'https://8w873g22-8005.inc1.devtunnels.ms/userapp/user/doctor-cancelled-bookings/$userId/');
   try {
     final response = await http.get(url);
     if (response.statusCode == 200) {

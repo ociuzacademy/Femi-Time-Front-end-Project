@@ -51,7 +51,7 @@ class _BookNowHosScreenState extends State<BookNowHosScreen> {
     try {
       // Use your service here or API call
       final url = Uri.parse(
-        'https://wtvmgp3s-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/timeslots/',
+        'https://8w873g22-8005.inc1.devtunnels.ms/userapp/hospital/doctor/${widget.doctorId}/timeslots/',
       );
       final response = await http.get(url);
 
