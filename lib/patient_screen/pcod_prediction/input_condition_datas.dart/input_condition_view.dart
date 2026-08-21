@@ -51,8 +51,15 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
   final List<String> _frequencyOptions = ['Never', 'Rarely', 'Often', 'Daily'];
   final List<String> _regularityOptions = ['Regular', 'Irregular'];
   final List<String> _severityOptions = ['None', 'Mild', 'Moderate', 'Severe'];
-  final DocumentScanner _scanner= DocumentScanner(options: DocumentScannerOptions());
-  int? userId;
+ final DocumentScanner _scanner = DocumentScanner(
+  options: DocumentScannerOptions(
+    documentFormats: {DocumentFormat.pdf}, // <-- force PDF-only output
+    mode: ScannerMode.full,
+    pageLimit: 1,
+    isGalleryImport: true,
+  ),
+); 
+ int? userId;
   @override
   void initState() {
     super.initState();
@@ -65,11 +72,6 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
   Future<void> scanBloodReport() async {
   try {
     final result = await _scanner.scanDocument();
-
-    if (result == null) {
-      debugPrint("User cancelled scanning");
-      return;
-    }
 
     debugPrint("PDF : ${result.pdf}");
     debugPrint("Images : ${result.images}");
